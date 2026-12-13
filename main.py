@@ -8,10 +8,15 @@ one-liner about working with an AI coworker (1-120 chars) to
 
 import os
 
-LINE = 'I promoted my AI coworker to senior: now it makes mistakes faster, with total confidence, and blames my prompt.'
+LINE = (
+    "I promoted my AI coworker to senior: now it makes mistakes faster, "
+    "with total confidence, and blames my prompt."
+)
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-120 characters only.
+    assert 1 <= len(LINE) <= 120, len(LINE)
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
