@@ -1,0 +1,1 @@
+I promoted my AI coworker to senior: now it makes mistakes faster, with total confidence, and blames my prompt.
